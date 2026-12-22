@@ -1,5 +1,4 @@
 def merge_sort_by(a, key):
-    # Merge sort ổn định theo hàm key; trả list mới, không sửa a.
     if len(a) <= 1:
         return a[:]
     mid = len(a) // 2
@@ -21,7 +20,6 @@ def merge_sort_by(a, key):
 
 
 def cheapest(trips, k):
-    # Mã của k chuyến rẻ nhất; cùng giá thì chuyến sớm trước; k <= 0 trả về [].
     if k <= 0:
         return []
     ranked = merge_sort_by(trips, lambda t: t[1])
@@ -29,7 +27,6 @@ def cheapest(trips, k):
 
 
 if __name__ == "__main__":
-    # (giờ khởi hành, giá nghìn đồng, mã chuyến), theo thứ tự giờ trong ngày
     trips = [("05:30", 250, "FT101"), ("06:30", 290, "FT108"), ("07:00", 310, "FT102"),
              ("09:15", 250, "FT103"), ("10:00", 275, "FT110"), ("13:00", 290, "FT105")]
     print("Ba chuyến rẻ nhất:", cheapest(trips, 3))
